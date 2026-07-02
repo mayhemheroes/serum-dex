@@ -1,0 +1,4 @@
+# Ignore build artifacts and CI caches — keep the image lean.
+target/
+**/.git/objects/pack/
+*.log

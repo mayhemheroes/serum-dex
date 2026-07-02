@@ -1,0 +1,7 @@
+project: mayhemheroes/serum-dex
+target: serum-dex-fuzz
+image: mayhemheroes/serum-dex:latest
+
+cmds:
+  - cmd: /mayhem/serum_dex_fuzz
+    libfuzzer: true

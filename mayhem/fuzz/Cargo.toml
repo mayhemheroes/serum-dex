@@ -1,0 +1,31 @@
+[package]
+name = "serum_dex_mayhem_fuzz"
+version = "0.0.0"
+authors = ["Automatically generated"]
+publish = false
+edition = "2018"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.3"
+# Pin solana-program to avoid zerocopy 0.8.x
+solana-program = "=1.7.11"
+spl-token = {version = "=3.0.0-pre1", features = ["no-entrypoint"]}
+# Pin ppv-lite86 to avoid zerocopy 0.8.x (ppv-lite86 0.2.21+ uses zerocopy 0.8)
+ppv-lite86 = "=0.2.9"
+
+[dependencies.serum_dex]
+path = "../../dex"
+# NOTE: "fuzz" feature has an upstream compile bug (missing max_ts in TryFrom impl).
+# Our harness calls MarketInstruction::unpack() directly — no fuzz feature needed.
+features = ["no-entrypoint"]
+
+[[bin]]
+name = "serum_dex_fuzz"
+path = "fuzz_targets/serum_dex_fuzz.rs"
+test = false
+doc = false
+
+[workspace]
